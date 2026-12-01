@@ -241,6 +241,8 @@ jobs:
         version=@tag@
 
         sed -i "s/^pkgver=.*/pkgver=${version}/" "$repo_dir/PKGBUILD"
+        # A new version starts at pkgrel 1 (packaging-only fixes in the AUR repo bump pkgrel by hand).
+        sed -i "s/^pkgrel=.*/pkgrel=1/" "$repo_dir/PKGBUILD"
 
         (
           cd "$repo_dir" || exit 1
